@@ -483,6 +483,10 @@ This extension supports 100+ CiviCRM sites sharing a single Svix platform accoun
 
 ### Running Tests
 
+CI runs the PHPUnit suite on every pull request (`.github/workflows/tests.yml`) on CiviCRM 6.4.1 with PHP 8.3 (the `compucorp/php-fpm.civicrm:8.3` image), MySQL 8.0 and PHPUnit 9.
+
+To run it locally you need a CiviCRM site with `cv` on your `PATH`, the extension enabled, and a separate test database set as `$GLOBALS['_CV']['TEST_DB_DSN']` in `civicrm.settings.php`. Then, from the extension directory:
+
 ```bash
 # Install dev dependencies
 composer install
@@ -491,7 +495,7 @@ composer install
 phpunit9
 
 # Run a specific test
-phpunit9 --filter testEscapeJsStringStripeAccountId
+phpunit9 --filter testBuildEscapesSingleQuotes
 ```
 
 ## Build Branches
